@@ -1,119 +1,177 @@
-🚀 Proyecto: App Multiplataforma para YouTube Live Chat
+# TTS YouTube Live Chat
+
+Una aplicación .NET MAUI que captura el chat de transmisiones en vivo de YouTube y lo convierte a voz utilizando el narrador de Windows.
+
+## 📋 Características
+
+- ✅ Captura de chat de YouTube Live en tiempo real
+- 🎤 Conversión de texto a voz usando el narrador de Windows
+- 🔧 Configuración personalizable de voz, velocidad y volumen
+- 🎯 Filtros de mensajes (spam, longitud, tipo de usuario)
+- 📱 Interfaz moderna con .NET MAUI
+- 🏗️ Arquitectura MVVM limpia y escalable
+
+## 🏗️ Arquitectura del Proyecto
+
+### Estructura de Carpetas
+
+```
+Core/
+├── Models/           # Modelos de datos
+│   ├── ChatMessage.cs    - Representa mensajes del chat
+│   └── AppConfig.cs      - Configuración de la aplicación
+├── Services/         # Servicios de negocio
+│   ├── IYouTubeChatService.cs      - Interfaz para captura de chat
+│   ├── YouTubeChatService.cs       - Implementación de captura (simulada)
+│   ├── ITextToSpeechService.cs     - Interfaz para TTS
+│   └── WindowsTextToSpeechService.cs - Implementación TTS con Windows Speech
+├── ViewModels/       # ViewModels para MVVM
+│   └── MainViewModel.cs - ViewModel principal
+├── Views/           # Vistas XAML
+│   ├── MainPage.xaml    - Vista principal
+│   └── MainPage.xaml.cs - Code-behind
+├── Helpers/         # Utilidades y helpers
+│   └── MessageFilterHelper.cs - Filtrado y limpieza de mensajes
+└── Main.cs          # Coordinador principal de la aplicación
+```
+
+### Componentes Principales
+
+#### 1. **Main.cs** - Coordinador Central
+- Inicializa todos los servicios
+- Configura la inyección de dependencias
+- Gestiona el ciclo de vida de la aplicación
+
+#### 2. **Services** - Lógica de Negocio
+- **YouTubeChatService**: Captura mensajes del chat (actualmente simulado)
+- **WindowsTextToSpeechService**: Convierte texto a voz usando `System.Speech.Synthesis`
+
+#### 3. **ViewModels** - Capa de Presentación
+- **MainViewModel**: Coordina la UI con los servicios, maneja comandos y datos observables
+
+#### 4. **Helpers** - Utilidades
+- **MessageFilterHelper**: Filtra spam, limpia texto para TTS, formatea mensajes
+
+## 🚀 Cómo Usar
+
+### Requisitos
+- Windows 10/11
+- .NET 8 o superior
+- Visual Studio 2022 o VS Code con extensión C#
+
+### Instalación
+1. Clona el repositorio
+2. Abre el proyecto en Visual Studio
+3. Restaura los paquetes NuGet
+4. Compila y ejecuta
+
+### Uso Básico
+1. **Ingresa la URL**: Pega la URL de un YouTube Live en el campo de texto
+2. **Inicia Captura**: Haz clic en "Iniciar Captura" para comenzar
+3. **Configura TTS**: Ajusta la voz, velocidad y volumen según prefieras
+4. **Control de Voz**: Usa los botones para pausar/reanudar/detener la lectura
 
+### Configuración
+
+#### Filtros de Chat
+- **FilterSpam**: Filtra mensajes con spam automáticamente
+- **OnlyReadSuperChat**: Solo lee mensajes de Super Chat
+- **OnlyReadModerators**: Solo lee mensajes de moderadores
+- **MinMessageLength/MaxMessageLength**: Controla la longitud de mensajes
+
+#### Configuración TTS
+- **TtsVoice**: Voz del narrador (selecciona entre las disponibles)
+- **TtsRate**: Velocidad de lectura (-10 a 10)
+- **TtsVolume**: Volumen (0 a 100)
+
+## ⚠️ Limitaciones Actuales
+
+### Captura de Chat
+La implementación actual usa **datos simulados**. Para uso en producción necesitarás:
+
+1. **YouTube Data API v3**:
+   - Obtén una API key de Google Cloud Console
+   - Implementa la captura real en `YouTubeChatService.cs`
+
+2. **Web Scraping**:
+   - Usa bibliotecas como HtmlAgilityPack
+   - Maneja la estructura del chat de YouTube
+
+3. **Bibliotecas Especializadas**:
+   - Considera usar `yt-dlp` o `pytchat` (requiere Python)
+   - Implementa un wrapper para .NET
 
+## 🔧 Desarrollo
 
+### Comandos de Desarrollo
 
----
+```bash
+# Restaurar dependencias
+dotnet restore
 
-🌟 Visión
+# Compilar
+dotnet build
 
-Crear una aplicación multiplataforma con .NET MAUI que permita a streamers, VTubers y creadores de contenido:
+# Ejecutar (Windows)
+dotnet run --framework net10.0-windows10.0.19041.0
 
-📖 Leer y analizar chats en vivo de YouTube.
+# Limpiar
+dotnet clean
+```
 
-🚫 Sin depender de la API oficial de Google ni sus límites.
+### Agregar Nuevas Funcionalidades
 
-🤝 Open Source en GitHub con contribuciones de la comunidad.
+#### Nuevo Servicio
+1. Crear interfaz en `Core/Services/`
+2. Implementar la interfaz
+3. Registrar en `Main.ConfigureServices()`
+4. Inyectar en el ViewModel que lo necesite
 
-☁️ Servicio cloud premium para monetización sostenible.
+#### Nueva Vista
+1. Crear XAML en `Core/Views/`
+2. Crear ViewModel correspondiente
+3. Configurar databinding en XAML
+4. Registrar en el sistema de navegación
 
+### Testing
+Para agregar tests:
+1. Crea proyecto de pruebas unitarias
+2. Mock las interfaces de servicios
+3. Prueba la lógica del ViewModel
+4. Prueba los helpers y filtros
 
+## 📦 Dependencias Principales
 
----
+- **Microsoft.Maui.Controls**: Framework de UI multiplataforma
+- **Microsoft.Extensions.DependencyInjection**: Inyección de dependencias
+- **System.Speech**: Text-to-Speech de Windows
+- **Newtonsoft.Json**: Serialización JSON (para API de YouTube)
 
-🛠️ Tecnologías
+## 🤝 Contribuir
 
-Capa	Tecnología 🚀
+1. Fork el repositorio
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
 
-Cliente	.NET MAUI (Windows, Linux, macOS, Android, iOS)
-Core	Agash.YTLiveChat (API interna de YouTube)
-Backend	Supabase (ligero, escalable)
-Dashboard	React + Material UI (minimalista)
+## 📄 Licencia
 
+Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para detalles.
 
+## 🐛 Problemas Conocidos
 
----
+- La captura de chat actual es simulada
+- Solo funciona en Windows (por System.Speech)
+- No hay persistencia de configuración
+- No hay límite de rate para YouTube API
 
-⚡ Modelo de Uso
+## 🎯 Roadmap
 
-🔹 Cliente Open Source (Gratis)
-
-🟢 Leer chats en vivo.
-
-💬 Mostrar mensajes, Super Chats, stickers.
-
-🎥 Overlay listo para OBS.
-
-
-🔹 Cloud Premium (SaaS)
-
-📜 Historial completo de chats.
-
-📊 Estadísticas (engagement, ranking, métricas de Super Chats).
-
-📂 Exportación (CSV, JSON, Google Sheets).
-
-🤖 Integraciones (Discord, Telegram, bots).
-
-🌐 Dashboard web accesible en cualquier dispositivo.
-
-
-🔹 Distribución Oficial
-
-📦 Microsoft Store, Play Store, App Store.
-
-🎨 Skins premium, plantillas VTuber, actualizaciones automáticas.
-
-
-
----
-
-💰 Monetización
-
-Plan	Precio	Beneficios
-
-Free	$0	Cliente básico + límite de mensajes/mes
-Pro	$5/mes	Historial completo + integraciones
-Creator+	$15/mes	Pensado para streamers grandes con extras exclusivos
-
-
-💡 Además:
-
-🫂 GitHub Sponsors.
-
-☕ Ko-fi / Patreon con beneficios (plantillas, acceso anticipado).
-
-
-
----
-
-🌍 Beneficios
-
-✅ Accesible → multiplataforma, sin límites de la API oficial.
-✅ Escalable → desde pequeños streamers hasta grandes creadores.
-✅ Comunidad → proyecto open source con contribuciones.
-✅ Sostenible → modelo freemium + SaaS sin cerrar el código.
-
-
----
-
-🔮 Futuro
-
-🧑‍🎤 Integración con avatares VTuber → reacciones a Super Chats (ej. Proyecto Prisma 💙).
-
-🎛️ Extensiones listas para OBS/Streamlabs.
-
-📱 App companion para moderadores.
-
-
-
----
-
-🤝 Contribuye
-
-1. Haz un fork del repo.
-
-2. Crea tu branch: git checkout -b feature/mi-funcion.
-
-3. Envía un pull request 🚀.
-
+- [ ] Implementar captura real de YouTube Chat API
+- [ ] Agregar soporte para otros idiomas de TTS
+- [ ] Implementar persistencia de configuración
+- [ ] Agregar filtros avanzados de usuarios
+- [ ] Soporte para múltiples streams simultáneos
+- [ ] Interfaz web opcional
+- [ ] Modo de línea de comandos
